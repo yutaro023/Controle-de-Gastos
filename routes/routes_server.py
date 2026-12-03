@@ -2,9 +2,9 @@ from flask import jsonify, render_template, request
 from datetime import datetime
 from database import database
 
-def home():
-    global hoje 
-    hoje = datetime.now().strftime("%Y-%m-%d")   
+hoje = datetime.now().strftime("%Y-%m-%d")
+
+def home():  
     return render_template("index.html", hoje=hoje)
     
 def criar_transacao():
