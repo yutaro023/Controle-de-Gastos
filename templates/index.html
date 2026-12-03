@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="shortcut icon" href="../static/js/script.js" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <h1>Controle Financeiro</h1>
+        <div class="card-resumo-card-receita">
+            <h6>Receitas</h6>
+            <h3 class="text-green" id="card-receitas">R$ 0.00</h3>
+        </div>
+        <div class="card-resumo-card-despesa">
+            <h6>Despesas</h6>
+            <h3 class="text-red" id="card-despesas">R$ 0.00</h3>
+        </div>
+        <div class="card-resumo-card-saldo">
+            <h6>Saldo Atual</h6>
+            <h3 class="text-blue" id="card-saldo">R$ 0.00</h3>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">Novo Lançamento</div>
+        <form action="/api/transacoes" id="form-transacao" method="post">
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <input type="text" name="" id="descricao" required>
+            </div>
+            <div class="form-group">
+                <label for="valor">Valor (R$)</label>
+                <input type="number" name="" step="0.01" min="0.01" id="valor">
+            </div>
+            <div class="form-group">
+                <label for="tipo">Tipo</label>
+                <select name="" id="tipo">
+                    <option value="despesa">Despesa (-)</option>
+                    <option value="receita">Receita (+)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Categoria</label>
+                <select name="" id="categoria">
+                    <option value="Alimentação">Alimentação</option>
+                    <option value="Moradia">Moradia</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Lazer">Lazer</option>
+                    <option value="Saúde">Saúde</option>
+                    <option value="Salário">Salário</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="data">Data</label>
+                <input type="date" name="" id="data" value="{{hoje}}" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Adicionar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Histórico</div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Valor</th>
+                        <th class="text-right">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="tabela-corpo"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="static/js/script.js"></script>
+</body>
+</html>

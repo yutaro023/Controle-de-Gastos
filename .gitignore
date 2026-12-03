@@ -1,0 +1,4 @@
+.venv/
+projeto-escopo.txt
+__pycache__/
+financas.db
