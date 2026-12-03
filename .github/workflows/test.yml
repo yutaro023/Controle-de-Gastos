@@ -1,31 +1,32 @@
+
 name: CI - Controle de Gastos
 
 on:
-    push:
-        branches: [main]
-    pull_request:
-        branches: [main]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
-    teste-api:
-        runs-on: ubuntu-latest
-    
-    steps:
-        - name: Baixar código
-        - uses: actions/checkout@v4    
-        
-        - name: configurar Python
-        - uses: actions/setup-python@v5
-        with:
-            python-version: "3.13"
-        
-        - name: Instalar dependências
-        run: pip install -requirements.txt
+  teste-api:
+    runs-on: ubuntu-latest
 
-        - name: Validar sintaxe do JS
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Validar sintaxe do JS
         run: node --check static/js/script.js
-    
-              - name: Testar API com curl
+
+      - name: Testar API com curl
         run: |
           python app.py &
           SERVER_PID=$!
